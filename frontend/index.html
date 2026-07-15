@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guardian &mdash; Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <div class="auth-brand">
+    <div class="brand-mark"><span class="dot"></span> GUARDIAN</div>
+    <h1>Help should never be more than one tap away.</h1>
+    <p>Guardian keeps your trusted contacts, your live location, and a one-tap alert in the same place &mdash; so a bad moment never has to be a lonely one.</p>
+
+    <div class="guardian-ring-wrap">
+      <svg viewBox="0 0 220 220">
+        <circle class="ring r1" cx="110" cy="110" r="40"></circle>
+        <circle class="ring r2" cx="110" cy="110" r="40"></circle>
+        <circle class="ring r3" cx="110" cy="110" r="40"></circle>
+        <circle class="ring-core" cx="110" cy="110" r="34"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to reach your circle in seconds.</p>
+
+      <div class="error-banner" id="errorBanner"></div>
+
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" required autocomplete="email" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required autocomplete="current-password" />
+
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+
+      <div class="form-footer">
+        New to Guardian? <button class="link" onclick="window.location.href='register.html'">Create an account</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  const form = document.getElementById('loginForm');
+  const errorBanner = document.getElementById('errorBanner');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner.classList.remove('show');
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    try {
+      const data = await api('/auth/login', { method: 'POST', body: { email, password }, auth: false });
+      setSession(data.token, data.user);
+      window.location.href = 'dashboard.html';
+    } catch (err) {
+      errorBanner.textContent = err.message;
+      errorBanner.classList.add('show');
+    }
+  });
+
+  // If already signed in, skip straight to the dashboard
+  if (getToken()) window.location.href = 'dashboard.html';
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guardian &mdash; Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <div class="topbar">
+    <div class="brand-mark"><span class="dot"></span> GUARDIAN</div>
+    <div class="who">
+      <span class="greeting">Hi, <strong id="userName">there</strong></span>
+      <button class="icon-btn" id="fakeCallBtn">📞 Fake call</button>
+      <button class="icon-btn" id="logoutBtn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+
+    <!-- SOS panel -->
+    <div class="sos-panel">
+      <h3>Emergency Alert</h3>
+      <div class="status-line armed" id="statusLine">Guardian is armed and ready</div>
+
+      <div class="sos-button-wrap">
+        <svg viewBox="0 0 190 190">
+          <circle class="ring r1" cx="95" cy="95" r="40" style="stroke: var(--sos)"></circle>
+          <circle class="ring r2" cx="95" cy="95" r="40" style="stroke: var(--sos)"></circle>
+        </svg>
+        <button class="sos-button" id="sosButton">HOLD FOR<br/>SOS</button>
+      </div>
+
+      <p class="hint">Press and hold for 1 second to send your live location and an alert to every contact below.</p>
+
+      <div class="quick-stats">
+        <div class="stat">
+          <div class="num" id="statContacts">0</div>
+          <div class="label">CONTACTS</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statAlerts">0</div>
+          <div class="label">ALERTS SENT</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statActive">0</div>
+          <div class="label">ACTIVE NOW</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="right-col">
+
+      <div class="card">
+        <h3>Your live location</h3>
+        <div id="map"></div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="contacts">Emergency contacts</button>
+          <button class="tab-btn" data-tab="history">Alert history</button>
+          <button class="tab-btn" data-tab="places">Nearby help</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-contacts">
+          <div id="contactsList"></div>
+          <form class="mini-form" id="contactForm">
+            <input type="text" id="contactName" placeholder="Name" required />
+            <input type="tel" id="contactPhone" placeholder="Phone" required />
+            <input type="email" id="contactEmail" placeholder="Email (for real alerts)" />
+            <input type="text" id="contactRelation" placeholder="Relation (e.g. Mom)" />
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+        </div>
+
+        <div class="tab-panel" id="tab-history">
+          <div id="historyList"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-places">
+          <div id="placesList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Smart Check-in</h3>
+        <p class="hint" id="checkinHint">Starts a timer that checks in with you periodically. If you don't respond in time, your contacts are alerted automatically.</p>
+
+        <div class="mini-form" style="margin-top: 4px;">
+          <select id="checkinInterval">
+            <option value="1">Every 1 min (demo)</option>
+            <option value="10" selected>Every 10 min</option>
+            <option value="15">Every 15 min</option>
+            <option value="30">Every 30 min</option>
+          </select>
+          <select id="checkinGrace">
+            <option value="1">30 sec to respond (demo)</option>
+            <option value="2" selected>2 min to respond</option>
+            <option value="5">5 min to respond</option>
+          </select>
+          <button class="btn btn-primary" id="checkinToggleBtn" style="width:auto; padding:11px 18px;">Start journey</button>
+        </div>
+        <div class="status-line" id="checkinStatus" style="margin-top:12px; margin-bottom:0;">Not active</div>
+      </div>
+
+      <div class="card">
+        <h3>Voice Emergency</h3>
+        <p class="hint">Say <strong>"help"</strong> or <strong>"emergency"</strong> out loud and Guardian will ask you to confirm before sending an alert. Works best in Chrome.</p>
+        <button class="btn btn-ghost" id="voiceToggleBtn" style="width:auto; padding:11px 18px; margin-top:8px;">🎤 Start listening</button>
+        <div class="status-line" id="voiceStatus" style="margin-top:12px; margin-bottom:0;">Not listening</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Check-in prompt modal -->
+<div class="fake-call-overlay" id="checkinOverlay">
+  <div class="caller-info">
+    <div class="caller-avatar">✓</div>
+    <h2>Are you okay?</h2>
+    <p id="checkinCountdown">Respond within 2:00</p>
+  </div>
+  <div class="call-actions">
+    <button class="call-accept" id="checkinImOkBtn" style="width: auto; border-radius: 10px; padding: 14px 32px; font-size: 1rem;">I'm okay</button>
+  </div>
+</div>
+
+<!-- Voice confirmation modal -->
+<div class="fake-call-overlay" id="voiceConfirmOverlay">
+  <div class="caller-info">
+    <div class="caller-avatar">🎤</div>
+    <h2>Did you say "help"?</h2>
+    <p id="voiceCountdown">Sending SOS in 10s unless you cancel</p>
+  </div>
+  <div class="call-actions">
+    <button class="call-decline" id="voiceCancelBtn">✕</button>
+    <button class="call-accept" id="voiceConfirmBtn">✓</button>
+  </div>
+</div>
+<div class="fake-call-overlay" id="fakeCallOverlay">
+  <div class="caller-info">
+    <div class="caller-avatar">M</div>
+    <h2>Mom</h2>
+    <p id="callStatus">Incoming call&hellip;</p>
+  </div>
+  <div class="call-actions">
+    <button class="call-decline" id="declineCallBtn">✕</button>
+    <button class="call-accept" id="acceptCallBtn">✓</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
