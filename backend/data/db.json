@@ -1,0 +1,221 @@
+{
+  "users": [
+    {
+      "id": "1783871374040",
+      "name": "Jaspreet Kaur",
+      "email": "jspreetk0810@gmail.com",
+      "phone": "9876275185",
+      "password": "$2a$10$DcY8S9ovF2Zg.kT4KA.CJ.xu9iFibMol8rOFRTeG.z.tnLtZDYCIS",
+      "createdAt": "2026-07-12T15:49:34.040Z"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "1783871474561",
+      "userId": "1783871374040",
+      "name": "Jaspreet Kaur",
+      "phone": "9781711608",
+      "relation": "MOM",
+      "email": "harmanharry469@gmail.com"
+    },
+    {
+      "id": "1783871716033",
+      "userId": "1783871374040",
+      "name": "Jaspreet Kaur",
+      "phone": "9876275185",
+      "relation": "friend",
+      "email": "jspreetk0810@gmail.com"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "1783871493670",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Emergency! I need help.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:51:33.670Z"
+    },
+    {
+      "id": "1783871537985",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Emergency! I need help.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:52:17.985Z"
+    },
+    {
+      "id": "1783871672149",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Emergency! I need help.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:54:32.149Z"
+    },
+    {
+      "id": "1783871681640",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Emergency! I need help.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:54:41.640Z"
+    },
+    {
+      "id": "1783871724949",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Emergency! I need help.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:55:24.949Z"
+    },
+    {
+      "id": "1783871729530",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Emergency! I need help.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:55:29.530Z"
+    },
+    {
+      "id": "1783871810192",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:56:50.192Z"
+    },
+    {
+      "id": "1783871870225",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:57:50.225Z"
+    },
+    {
+      "id": "1783871930220",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:58:50.220Z"
+    },
+    {
+      "id": "1783871990216",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T15:59:50.216Z"
+    },
+    {
+      "id": "1783872050224",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:00:50.224Z"
+    },
+    {
+      "id": "1783872110207",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:01:50.207Z"
+    },
+    {
+      "id": "1783872170215",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:02:50.215Z"
+    },
+    {
+      "id": "1783872272730",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Emergency! I need help.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:04:32.730Z"
+    },
+    {
+      "id": "1783872395991",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:06:35.991Z"
+    },
+    {
+      "id": "1783872456022",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:07:36.022Z"
+    },
+    {
+      "id": "1783872516020",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:08:36.020Z"
+    },
+    {
+      "id": "1783872576016",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:09:36.016Z"
+    },
+    {
+      "id": "1783872636058",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:10:36.058Z"
+    },
+    {
+      "id": "1783872696015",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:11:36.015Z"
+    },
+    {
+      "id": "1783872756014",
+      "userId": "1783871374040",
+      "latitude": 31.009897139150773,
+      "longitude": 75.6064342498405,
+      "message": "Missed a scheduled Guardian check-in — please make sure I am safe.",
+      "status": "active",
+      "createdAt": "2026-07-12T16:12:36.014Z"
+    }
+  ]
+}
